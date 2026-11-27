@@ -70,8 +70,26 @@ git commit -m "Initialisation du projet Maven"
 git status
 ```
 
+## Utilisation
+
+Exécuter sans nom :
+```bash
+java -jar target/demo-app-1.0-SNAPSHOT.jar
+# Bonjour !
+```
+
+Exécuter avec un nom composé :
+```bash
+java -jar target/demo-app-1.0-SNAPSHOT.jar Fatou Sow
+# Bonjour, Fatou Sow !
+```
+
+La classe `Calculatrice` fournit l’addition, la soustraction, la multiplication et la division. Elle rejette :
+- une division par zéro, y compris `-0.0` ;
+- les opérandes qui ne sont pas des nombres finis ;
+- les résultats numériques infinis ou dépassant les limites de `double`.
+
 ## Résultats vérifiés
-- `./mvnw -B clean verify` se termine par `BUILD SUCCESS`.
-- 8 tests JUnit passent : 3 tests dans `AppTest` et 5 tests dans `CalculatriceTest`.
+- `./mvnw -B clean verify` doit se terminer par `BUILD SUCCESS`.
+- Les tests JUnit couvrent les messages d’accueil et les opérations de la calculatrice.
 - `./mvnw -B package` génère `target/demo-app-1.0-SNAPSHOT.jar`.
-- `java -jar target/demo-app-1.0-SNAPSHOT.jar` affiche `Hello World!`.

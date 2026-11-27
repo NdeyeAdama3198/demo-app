@@ -3,7 +3,8 @@ package edu.unchk.demo;
 public class App {
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        String nom = args.length == 0 ? "" : String.join(" ", args);
+        System.out.println(greet(nom));
     }
 
     public static String greet(String nom) {

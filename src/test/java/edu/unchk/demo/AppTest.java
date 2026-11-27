@@ -19,5 +19,12 @@ class AppTest {
     @Test
     void testGreetWithEmptyName() {
         assertEquals("Bonjour !", App.greet(""));
+        assertEquals("Bonjour !", App.greet("   "));
+        assertEquals("Bonjour !", App.greet(null));
+    }
+
+    @Test
+    void testGreetTrimsName() {
+        assertEquals("Bonjour, Fatou Sow !", App.greet("  Fatou Sow  "));
     }
 }
